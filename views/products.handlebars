@@ -1,0 +1,60 @@
+<div class="container">
+  <div class=" gap-3 mb-4 justify-content-center">
+  
+  
+        <a 
+  class="btn btn-outline-dark {{#ifEquals selectedType "Tous"}}btn-dark text-white{{/ifEquals}}" 
+  href="/products"
+>
+  Tous
+</a>
+   
+      {{#each types}}
+          <a
+            class="btn  btn-outline-dark {{#ifEquals ../selectedType}}btn-dark text-white{{/ifEquals}}"
+            href="/products/?type={{this.id}}"
+          >{{this.name}}</a>
+      {{/each}}
+
+
+
+  </div>
+  <div class="row gap-3 justify-content-center">
+
+    {{#each products}}
+
+      <div class="card p-4" style="max-width: 320px">
+        <img src="" class="card-img-top" alt="Product Image" /> 
+        <div class="card-body">
+          <h5 class="card-title">{{this.name}}</h5>
+          <p class="card-text">{{this.description}}</p>
+          <span class="h6 mb-3"><a
+              class="link-dark"
+              href="/products/?type={{this.typeId}}"
+            >{{this.typeId}}</a></span>
+          <div class="d-flex justify-content-between align-items-center pt-2">
+            <span class="h5 mb-0">${{this.price}}</span>
+            <div>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-fill text-warning"></i>
+              <i class="bi bi-star-half text-warning"></i>
+              <small class="text-muted">(4.5)</small>
+            </div>
+
+          </div>
+        </div>
+        <div class="card-footer d-flex justify-content-between bg-light">
+          <a href="/products/{{this.id}}"><button
+              class="btn btn-primary btn-sm"
+            >Check</button></a>
+          <button class="btn btn-outline-secondary btn-sm"><i
+              class="bi bi-heart"
+            ></i></button>
+        </div>
+      </div>
+
+    {{/each}}
+  </div>
+</div>

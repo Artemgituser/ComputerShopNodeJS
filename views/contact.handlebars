@@ -1,0 +1,83 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+
+          <h3 class="text-center mb-4">Formulaire de contact</h3>
+
+          <form
+            class="needs-validation was-validated"
+            novalidate=""
+            action="/save-contact"
+            method="POST"
+          >
+
+            <div class="mb-3">
+              <label class="form-label">Nom</label>
+              <input
+                type="text"
+                name="surname"
+                class="form-control"
+                placeholder="Nom"
+                required=""
+              />
+              <div class="invalid-feedback">Veuillez saisir votre Nom</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Prenom</label>
+              <input
+                type="text"
+                name="name"
+                class="form-control"
+                placeholder="Prenom"
+                required=""
+              />
+              <div class="invalid-feedback">Veuillez saisir votre prénom</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email</label>
+              <input
+                type="email"
+                name="email"
+                class="form-control"
+                placeholder="name@example.com"
+                required=""
+              />
+              <div class="invalid-feedback">Veuillez saisir votre email</div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Message</label>
+              <textarea
+                class="form-control"
+                name="message"
+                rows="4"
+                placeholder="Veuillez saisir votre message..."
+                required=""
+              ></textarea>
+              <div class="invalid-feedback">Veuillez saisir votre message</div>
+            </div>
+
+            <button class="btn btn-primary w-100 rounded-3">Send Message</button>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script>
+  (() => { 'use strict' // Fetch all the forms we want to apply custom Bootstrap
+  validation styles to const forms
+  =document.querySelectorAll('.needs-validation') // Loop over them and prevent
+  submission Array.from(forms).forEach(form => { form.addEventListener('submit',
+  event => { if (!form.checkValidity()) { event.preventDefault()
+  event.stopPropagation() } form.classList.add('was-validated') }, false) })
+  })()
+</script>

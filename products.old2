@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "name": "Bague en or",
+    "image": "/bague-diamants-or-jaune.jpg",
+    "description": "Bague en or 18 carats sertie de diamants.",
+    "type": "bague",
+    "price": 1500
+  },
+  {
+    "id": 2,
+    "name": "Collier de perles",
+    "image": "/collier.jpg",
+    "description": "Un magnifique collier composé de perles naturelles.",
+    "type": "collier",
+    "price": 2500
+  },
+  {
+    "id": 3,
+    "name": "Bracelet en argent",
+    "image": "/bracelet.jpg",
+    "description": "Bracelet en argent sterling orné de pierres précieuses.",
+    "type": "bracelet",
+    "price": 800
+  },
+  {
+    "id": 4,
+    "name": "Bague diamant",
+    "image": "/bague-diamants-or-jaune.jpg",
+    "description": "Bague en diamant blancs taillés en poire.",
+    "type": "bague",
+    "price": 3000
+  },
+  {
+    "id": 5,
+    "name": "Montre de luxe",
+    "image": "/bracelet.jpg",
+    "description":
+      "Une montre de luxe pour homme en acier inoxydable avec plusieurs fonctions.",
+    "type": "bague",
+    "price": 5000
+  },
+  {
+    "id": 6,
+    "name": "Bague rubis",
+    "image": "/bague-diamants-or-jaune.jpg",
+    "description": "Broche en or blanc sertie de rubis et de diamants.",
+    "type": "bague",
+    "price": 2000
+  },
+  {
+    "id": 7,
+    "name": "Collier émeraude",
+    "image": "/collier.jpg",
+    "description": "Collier en or jaune serti d'une émeraude naturelle.",
+    "type": "collier",
+    "price": 3500
+  },
+  {
+    "id": 8,
+    "name": "Parure de mariage",
+    "image": "/collier.jpg",
+    "description":
+      "Une parure complète pour la mariée avec collier, boucles d'oreilles et bracelet.",
+    "type": "collier",
+    "price": 4500
+  },
+  {
+    "id": 9,
+    "name": "Bracelet de cheville",
+    "image": "/bracelet.jpg",
+    "description":
+      "Bracelet de cheville en argent fin et perles de corail rouge.",
+    "type": "bracelet",
+    "price": 600
+  },
+  {
+    "id": 10,
+    "name": "Boutons de manchette",
+    "image": "/bracelet.jpg",
+    "description":
+      "Boutons de manchette en or blanc avec gravures personnalisées.",
+    "type": "bracelet",
+    "price": 300
+  }
+]
