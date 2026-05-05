@@ -23,6 +23,7 @@ import { initRoutesApiUsers } from "./controllers/controller-users.js";
 import { initRoutesApiCustomers } from "./controllers/controller-customers.js";
 import { initRoutesApiInvoices } from "./controllers/controller-invoices.js";
 import { initRoutesApiInvoicesLines } from "./controllers/controller-invoiceslines.js";
+import { initErrorMiddleware } from "./middlewares/initMiddlewares.js";
 
 //Postman
 
@@ -43,11 +44,15 @@ Invoice.belongsTo(Customer, {
 });
 Customer.hasMany(Invoice, {
   foreignKey: "customerId",
-  as: "invoice",
+  as: "invoices",
 });
 InvoiceLine.belongsTo(Product, {
   foreignKey: "productId",
   as: "product",
+});
+Product.hasMany(InvoiceLine, {
+  foreignKey: "productId",
+  as: "invoiceLines",
 });
 Invoice.hasMany(InvoiceLine, {
   foreignKey: "invoiceId",
@@ -58,9 +63,6 @@ InvoiceLine.belongsTo(Invoice, {
   foreignKey: "invoiceId",
   as: "invoice",
 });
-// Ajouter les relations entre les modèles Customer et Invoice
-// - Ajouter les relations entre les modèles `Invoice` et `InvoiceLine`.
-// - Ajouter les relations entre les modèles `Product` et `InvoiceLine`.
 
 await sequelize.sync({ alter: true });
 //Faker, fill the database Products
@@ -127,6 +129,10 @@ initRoutesApiUsers(app);
 initRoutesApiCustomers(app);
 initRoutesApiInvoices(app);
 initRoutesApiInvoicesLines(app);
+
+// Always register error middleware last
+initErrorMiddleware();
+
 app.listen(port, () => {
   console.log(`Example app listening on port ${port}`);
 });

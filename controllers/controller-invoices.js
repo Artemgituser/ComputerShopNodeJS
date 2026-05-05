@@ -2,6 +2,7 @@ import Invoice from "../models/Invoice.js";
 import InvoiceLine from "../models/InvoiceLine.js";
 import { app } from "../initApp.js";
 import { authMiddleware } from "../middlewares/authmidlleware.js";
+import { NotFoundError } from "../tools.js";
 
 function initRoutesApiInvoices(app) {
   // GET /api/invoices
@@ -23,7 +24,7 @@ function initRoutesApiInvoices(app) {
     });
 
     if (!invoice) {
-      return res.status(404).json({ message: "Invoice non trouvé" });
+      throw new NotFoundError("Invoice non trouvé");
     }
     res.json(invoice);
   });
@@ -41,18 +42,12 @@ function initRoutesApiInvoices(app) {
     res.json(invoice);
   });
 
-  // PUT /api/invoices/:id
-  // app.put("/api/invoices/:id", async (req, res) => {
-  //   const invoice = await Invoice.findByPk(req.params.id);
-  //   if (!invoice) {
-  //     return res.status(404).json({ message: "Invoice non trouvé" });
-  //   }
-  //   await invoice.update(req.body);
-  //   res.json(invoice);
-  // });
   app.put("/api/invoices/:id", async (req, res) => {
     const invoice = await Invoice.findByPk(req.params.id);
-    invoice.update(req.body);
+    if (!invoice) {
+      throw new NotFoundError("Invoice non trouvé");
+    }
+    await invoice.update(req.body);
     const invoiceslines = await InvoiceLine.findAll({
       where: {
         invoiceId: req.params.id,
@@ -82,7 +77,7 @@ function initRoutesApiInvoices(app) {
     const invoice = await Invoice.findByPk(req.params.id);
 
     if (!invoice) {
-      return res.status(404).json({ message: "Invoice non trouvé" });
+      throw new NotFoundError("Invoice non trouvé");
     }
 
     await InvoiceLine.destroy({

@@ -1,60 +1,84 @@
-<div class="container">
-  <div class=" gap-3 mb-4 justify-content-center">
-  
-  
-        <a 
-  class="btn btn-outline-dark {{#ifEquals selectedType "Tous"}}btn-dark text-white{{/ifEquals}}" 
-  href="/products"
->
-  Tous
-</a>
-   
-      {{#each types}}
-          <a
-            class="btn  btn-outline-dark {{#ifEquals ../selectedType}}btn-dark text-white{{/ifEquals}}"
-            href="/products/?type={{this.id}}"
-          >{{this.name}}</a>
-      {{/each}}
-
-
-
-  </div>
-  <div class="row gap-3 justify-content-center">
-
-    {{#each products}}
-
-      <div class="card p-4" style="max-width: 320px">
-        <img src="" class="card-img-top" alt="Product Image" /> 
-        <div class="card-body">
-          <h5 class="card-title">{{this.name}}</h5>
-          <p class="card-text">{{this.description}}</p>
-          <span class="h6 mb-3"><a
-              class="link-dark"
-              href="/products/?type={{this.typeId}}"
-            >{{this.typeId}}</a></span>
-          <div class="d-flex justify-content-between align-items-center pt-2">
-            <span class="h5 mb-0">${{this.price}}</span>
-            <div>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-fill text-warning"></i>
-              <i class="bi bi-star-half text-warning"></i>
-              <small class="text-muted">(4.5)</small>
-            </div>
-
-          </div>
-        </div>
-        <div class="card-footer d-flex justify-content-between bg-light">
-          <a href="/products/{{this.id}}"><button
-              class="btn btn-primary btn-sm"
-            >Check</button></a>
-          <button class="btn btn-outline-secondary btn-sm"><i
-              class="bi bi-heart"
-            ></i></button>
+<div class="container py-4">
+  <div class="row">
+    <!-- Sidebar / Filters -->
+    <div class="col-lg-3 mb-4">
+      <div class="card p-4 sticky-top" style="top: 100px;">
+        <h5 class="mb-4">Categories</h5>
+        <div class="d-grid gap-2">
+          <a 
+            class="btn {{#if selectedType}}btn-outline-dark{{else}}btn-secondary{{/if}} text-start" 
+            href="/products"
+          >
+            All Products
+          </a>
+          {{#each types}}
+            <a
+              class="btn {{#ifEquals ../selectedType this.id}}btn-secondary{{else}}btn-outline-dark{{/ifEquals}} text-start"
+              href="/products/?type={{this.id}}"
+            >
+              {{this.name}}
+            </a>
+          {{/each}}
         </div>
       </div>
+    </div>
 
-    {{/each}}
+    <!-- Product Grid -->
+    <div class="col-lg-9">
+      <div class="row g-4">
+        {{#each products}}
+          <div class="col-md-6 col-xl-4">
+            <div class="card h-100 border-0 shadow-sm overflow-hidden">
+              <div class="position-relative">
+                <img src="{{this.image}}" class="card-img-top" alt="{{this.name}}" style="height: 220px; object-fit: cover; background-color: #f3f4f6;" />
+                <span class="position-absolute top-0 end-0 m-3 badge bg-dark text-primary px-3 py-2">New</span>
+              </div>
+              <div class="card-body p-4">
+                <h5 class="card-title mb-1 text-truncate">{{this.name}}</h5>
+                <p class="card-text text-muted small mb-3 text-truncate-2" style="height: 40px; overflow: hidden;">{{this.description}}</p>
+                
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <span class="h4 mb-0 fw-bold">${{this.price}}</span>
+                  <div class="text-warning small">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-half"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="card-footer bg-transparent border-0 p-4 pt-0">
+                <div class="d-grid gap-2 d-flex">
+                  <a href="/products/{{this.id}}" class="btn btn-primary flex-grow-1">View Details</a>
+                  <button class="btn btn-outline-dark px-3"><i class="bi bi-heart"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        {{else}}
+          <div class="col-12 text-center py-5">
+            <i class="bi bi-search display-1 text-muted mb-4"></i>
+            <h3>No products found</h3>
+            <p class="text-muted">Try adjusting your filters or search criteria.</p>
+            <a href="/products" class="btn btn-primary mt-3">Clear All Filters</a>
+          </div>
+        {{/each}}
+      </div>
+    </div>
   </div>
 </div>
+
+<style>
+  .text-truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .btn-secondary {
+    background-color: var(--color-secondary) !important;
+    border-color: var(--color-secondary) !important;
+    color: var(--color-primary) !important;
+  }
+</style>

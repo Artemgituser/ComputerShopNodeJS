@@ -1,49 +1,122 @@
-<div class="container mt-5">
-    <div class="row">
-        
+<div class="container py-5">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/" class="text-dark text-decoration-none">Home</a></li>
+            <li class="breadcrumb-item"><a href="/products" class="text-dark text-decoration-none">Products</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{product.name}}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5">
         <!-- Product Images -->
-        <div class="col-md-8 mb-2">
-            <img src="{{product.image}}" alt="Product" class="img-fluid rounded mb-3 product-image" id="mainImage">
-            <div class="d-flex justify-content-between">
-                <img src="{{product.image}}" alt="Thumbnail 1" class="thumbnail rounded active" onclick="changeImage(event, this.src)">
-                <img src="{{product.image}}" alt="Thumbnail 1" class="thumbnail rounded active" onclick="changeImage(event, this.src)">
-                <img src="{{product.image}}" alt="Thumbnail 1" class="thumbnail rounded active" onclick="changeImage(event, this.src)">
-                <img src="{{product.image}}" alt="Thumbnail 1" class="thumbnail rounded active" onclick="changeImage(event, this.src)">
+        <div class="col-lg-7">
+            <div class="card p-2 border-0 bg-white mb-4">
+                <img src="{{product.image}}" alt="{{product.name}}" class="img-fluid rounded-3" id="mainImage" style="width: 100%; height: 500px; object-fit: contain; background-color: #f8fafc;">
+            </div>
+            <div class="row g-3">
+                <div class="col-3">
+                    <img src="{{product.image}}" alt="Thumbnail" class="img-fluid rounded-3 thumbnail active" onclick="changeImage(this.src)">
+                </div>
+                <!-- Additional thumbnails placeholders -->
+                <div class="col-3">
+                    <div class="bg-light rounded-3 d-flex align-items-center justify-content-center" style="aspect-ratio: 1; border: 1px dashed #cbd5e1;">
+                         <i class="bi bi-image text-muted"></i>
+                    </div>
+                </div>
+                <div class="col-3">
+                    <div class="bg-light rounded-3 d-flex align-items-center justify-content-center" style="aspect-ratio: 1; border: 1px dashed #cbd5e1;">
+                         <i class="bi bi-image text-muted"></i>
+                    </div>
+                </div>
             </div>
         </div>
 
         <!-- Product Details -->
-        <div class="col-md-6">
-            <h2 class="mb-3">{{product.name}}</h2>
-            <div class="mb-3">
-                <span class="h5 me-2">Price: ${{product.price}}</span> 
+        <div class="col-lg-5">
+            <div class="ps-lg-4">
+                <span class="badge bg-dark text-primary mb-2 px-3 py-2 rounded-pill">Electronics</span>
+                <h1 class="display-5 fw-bold mb-3">{{product.name}}</h1>
+                
+                <div class="d-flex align-items-center mb-4">
+                    <div class="text-warning me-2">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-half"></i>
+                    </div>
+                    <span class="text-muted small">(4.8 / 5.0 based on 124 reviews)</span>
+                </div>
+
+                <div class="mb-4">
+                    <span class="h2 fw-bold d-block mb-1">${{product.price}}</span>
+                    <span class="text-success small fw-semibold"><i class="bi bi-check-circle-fill"></i> In Stock & Ready to Ship</span>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="mb-4">
+                    <h6 class="fw-bold text-uppercase mb-3" style="font-size: 0.8rem; letter-spacing: 1px;">Description</h6>
+                    <p class="text-muted lh-lg">{{product.description}}</p>
+                </div>
+
+                <div class="d-grid gap-3">
+                    <button class="btn btn-primary btn-lg"><i class="bi bi-cart-plus me-2"></i> Add to Cart</button>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <button class="btn btn-outline-dark w-100"><i class="bi bi-heart me-2"></i> Wishlist</button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn btn-outline-dark w-100"><i class="bi bi-share me-2"></i> Share</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card bg-light border-0 p-4 mt-5">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-truck me-3 h4 mb-0"></i>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Express Shipping</h6>
+                            <p class="small text-muted mb-0">Delivered within 2-3 business days.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <i class="bi bi-arrow-return-left me-3 h4 mb-0"></i>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Free Returns</h6>
+                            <p class="small text-muted mb-0">30-day money back guarantee.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="mb-3">
-                <i class="bi bi-star-fill text-warning"></i>
-                <i class="bi bi-star-fill text-warning"></i>
-                <i class="bi bi-star-fill text-warning"></i>
-                <i class="bi bi-star-fill text-warning"></i>
-                <i class="bi bi-star-half text-warning"></i>
-                <span class="ms-2">4.5 (120 reviews)</span>
-            </div>
-            <p class="mb-4">Description: <br><br>{{product.description}}</p>
-            <a href="/products"><button
-              class="btn btn-primary btn-sm"
-            >Retour</button></a>
-            <div class="mb-4">         
-</div>                
-<style>.product-image {
-            max-height: 400px;
-            object-fit: cover;
-        }
-        .thumbnail {
-            width: 80px;
-            height: 80px;
-            object-fit: cover;
-            cursor: pointer;
-            opacity: 0.6;
-            transition: opacity 0.3s ease;
-        }
-        .thumbnail:hover, .thumbnail.active {
-            opacity: 1;
-        }</style>
+        </div>
+    </div>
+</div>
+
+<style>
+    .thumbnail {
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.2s ease;
+        aspect-ratio: 1;
+        object-fit: cover;
+    }
+    .thumbnail:hover, .thumbnail.active {
+        border-color: var(--color-primary);
+        opacity: 0.8;
+    }
+    .breadcrumb-item + .breadcrumb-item::before {
+        content: "›";
+        font-size: 1.2rem;
+        line-height: 1;
+        vertical-align: middle;
+    }
+</style>
+
+<script>
+    function changeImage(src) {
+        document.getElementById('mainImage').src = src;
+        document.querySelectorAll('.thumbnail').forEach(el => el.classList.remove('active'));
+        event.target.classList.add('active');
+    }
+</script>

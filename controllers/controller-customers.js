@@ -1,5 +1,6 @@
 import { port, app } from "../initApp.js";
 import Customer from "../models/Customer.js";
+import { NotFoundError } from "../tools.js";
 
 function initRoutesApiCustomers(app) {
   // GET /api/customers
@@ -11,7 +12,7 @@ function initRoutesApiCustomers(app) {
   app.get("/api/customers/:id", async (req, res) => {
     const customer = await Customer.findByPk(req.params.id);
     if (!customer) {
-      return res.status(404).json({ message: "Client non trouvé" });
+      throw new NotFoundError("Client non trouvé");
     }
     res.json(customer);
   });
@@ -25,7 +26,7 @@ function initRoutesApiCustomers(app) {
   app.put("/api/customers/:id", async (req, res) => {
     const customer = await Customer.findByPk(req.params.id);
     if (!customer) {
-      return res.status(404).json({ message: "Client non trouvé" });
+      throw new NotFoundError("Client non trouvé");
     }
     await customer.update(req.body);
     res.json(customer);
@@ -35,7 +36,7 @@ function initRoutesApiCustomers(app) {
   app.delete("/api/customers/:id", async (req, res) => {
     const customer = await Customer.findByPk(req.params.id);
     if (!customer) {
-      return res.status(404).json({ message: "Client non trouvé" });
+      throw new NotFoundError("Client non trouvé");
     }
     await customer.destroy();
     res.json({ message: "Client supprimé" });

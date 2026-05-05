@@ -1,5 +1,6 @@
 import InvoiceLine from "../models/InvoiceLine.js";
 import { app } from "../initApp.js";
+import { NotFoundError } from "../tools.js";
 
 function initRoutesApiInvoicesLines(app) {
   // GET /api/invoiceslines
@@ -11,7 +12,7 @@ function initRoutesApiInvoicesLines(app) {
   app.get("/api/invoiceslines/:id", async (req, res) => {
     const invoiceline = await InvoiceLine.findByPk(req.params.id);
     if (!invoiceline) {
-      return res.status(404).json({ message: "Ligne non trouvé" });
+      throw new NotFoundError("Ligne non trouvé");
     }
     res.json(invoiceline);
   });
@@ -25,7 +26,7 @@ function initRoutesApiInvoicesLines(app) {
   app.put("/api/invoiceslines/:id", async (req, res) => {
     const invoiceline = await InvoiceLine.findByPk(req.params.id);
     if (!invoiceline) {
-      return res.status(404).json({ message: "Ligne non trouvé" });
+      throw new NotFoundError("Ligne non trouvé");
     }
     await invoiceline.update(req.body);
     res.json(invoiceline);
@@ -35,7 +36,7 @@ function initRoutesApiInvoicesLines(app) {
   app.delete("/api/invoiceslines/:id", async (req, res) => {
     const invoiceline = await InvoiceLine.findByPk(req.params.id);
     if (!invoiceline) {
-      return res.status(404).json({ message: "Ligne non trouvé" });
+      throw new NotFoundError("Ligne non trouvé");
     }
     await invoiceline.destroy();
     res.json({ message: "Ligne supprimé" });

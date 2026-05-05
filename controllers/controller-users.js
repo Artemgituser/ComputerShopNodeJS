@@ -1,6 +1,7 @@
 import User from "../models/User.js";
 import { app } from "../initApp.js";
 import { v4 as uuidv4 } from "uuid";
+import { NotFoundError, UnauthorizedError } from "../tools.js";
 
 function initRoutesApiUsers(app) {
   // GET /api/users
@@ -10,50 +11,42 @@ function initRoutesApiUsers(app) {
   });
   // GET /api/users/:id
   app.get("/api/users/:id", async (req, res) => {
-    const users = await User.findByPk(req.params.id);
+    const user = await User.findByPk(req.params.id);
 
-    if (!users) {
-      return res.status(404).json({ message: "Utilitateur non trouvé" });
+    if (!user) {
+      throw new NotFoundError("Utilitateur non trouvé");
     }
-    res.json(users);
+    res.json(user);
   });
   // POST /api/users
   app.post("/api/users", async (req, res) => {
     const user = await User.create(req.body);
-    const { username, password } = user;
     res.json(user);
   });
 
   //POST / api / signin;
   app.post("/api/signin", async (req, res) => {
     const { username, password } = req.body;
-    try {
-      const user = await User.findOne({ username });
-      if (!User)
-        return res.status(404).json({ error: "Password or Username incorect" });
-
-      const isMatch = await User.findOne({ password });
-      if (!User)
-        return res.status(404).json({ error: "Password or Username incorect" });
-
-      // const isMatch = await bcrypt.compare(password, user.password);
-      // if (!isMatch)
-      //   return res.status(401).json({ error: "Invalid credentials" });
-
-      const token = uuidv4(); // ⇨ '9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d'
-      user.token = token;
-      await user.save();
-      res.json({ token });
-    } catch (error) {
-      res.status(500).json({ error: "Server error" });
+    const user = await User.findOne({ where: { username } });
+    if (!user) {
+      throw new UnauthorizedError("Password or Username incorect");
     }
+
+    if (user.password !== password) {
+      throw new UnauthorizedError("Password or Username incorect");
+    }
+
+    const token = uuidv4();
+    user.token = token;
+    await user.save();
+    res.json({ token });
   });
 
   // PUT /api/users/:id
   app.put("/api/users/:id", async (req, res) => {
     const user = await User.findByPk(req.params.id);
     if (!user) {
-      return res.status(404).json({ message: "Utilitateur non trouvé" });
+      throw new NotFoundError("Utilitateur non trouvé");
     }
     await user.update(req.body);
     res.json(user);
@@ -63,7 +56,7 @@ function initRoutesApiUsers(app) {
   app.delete("/api/users/:id", async (req, res) => {
     const user = await User.findByPk(req.params.id);
     if (!user) {
-      return res.status(404).json({ message: "Utilitateur non trouvé" });
+      throw new NotFoundError("Utilitateur non trouvé");
     }
     await user.destroy();
     res.json({ message: "Utilitateur supprimé" });
